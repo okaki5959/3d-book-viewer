@@ -90,9 +90,9 @@ function drawImageInArea(ctx, img, x, y, w, h) {
 // 画像の色を濃くする関数（コントラストと彩度を強化）
 function enhanceImageColor(imageData) {
     const data = imageData.data;
-    const contrast = 1.2; // コントラスト倍率
-    const saturation = 1.3; // 彩度倍率
-    const brightness = 0.95; // 明るさ倍率（白とび防止のため暗めに）
+    const contrast = 1.15; // コントラスト倍率（やや控えめに）
+    const saturation = 1.25; // 彩度倍率（やや控えめに）
+    const brightness = 0.85; // 明るさ倍率（白飛び防止のためさらに暗めに）
 
     for (let i = 0; i < data.length; i += 4) {
         let r = data[i];

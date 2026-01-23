@@ -55,7 +55,7 @@ class PhotoAlbumViewer {
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         // トーンマッピングを設定して自然な明るさに
         this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        this.renderer.toneMappingExposure = 0.8;
+        this.renderer.toneMappingExposure = 0.6; // 白飛びを抑えるため露出を下げる
         container.appendChild(this.renderer.domElement);
     }
 
