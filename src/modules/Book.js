@@ -124,7 +124,7 @@ export class Book {
         texEven.rotation = Math.PI;
 
         const materials = [
-            paperMaterial, coverMaterial,
+            paperMaterial, paperMaterial, // 両側面とも白い紙の色
             new THREE.MeshStandardMaterial({ map: texOdd }),
             new THREE.MeshStandardMaterial({ map: texEven }),
             paperMaterial, paperMaterial
