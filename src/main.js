@@ -53,6 +53,9 @@ class PhotoAlbumViewer {
         this.renderer.setSize(window.innerWidth, window.innerHeight);
         this.renderer.shadowMap.enabled = true;
         this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        // トーンマッピングを設定して自然な明るさに
+        this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        this.renderer.toneMappingExposure = 0.8;
         container.appendChild(this.renderer.domElement);
     }
 
@@ -66,16 +69,23 @@ class PhotoAlbumViewer {
     }
 
     setupLighting() {
-        const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+        // 環境光：全体を均等に明るく
+        const ambient = new THREE.AmbientLight(0xffffff, 1.2);
         this.scene.add(ambient);
 
-        const spot = new THREE.SpotLight(0xfff5e1, 1.2);
-        spot.position.set(10, 50, 20);
-        spot.castShadow = true;
-        spot.shadow.mapSize.width = 2048;
-        spot.shadow.mapSize.height = 2048;
-        spot.shadow.bias = -0.0001;
-        this.scene.add(spot);
+        // 上からのメインライト
+        const directional = new THREE.DirectionalLight(0xffffff, 0.8);
+        directional.position.set(0, 50, 30);
+        directional.castShadow = true;
+        directional.shadow.mapSize.width = 2048;
+        directional.shadow.mapSize.height = 2048;
+        directional.shadow.bias = -0.0001;
+        this.scene.add(directional);
+
+        // 補助光（影を柔らかく）
+        const fill = new THREE.DirectionalLight(0xffffff, 0.3);
+        fill.position.set(-20, 20, -20);
+        this.scene.add(fill);
     }
 
     setupFloor() {
