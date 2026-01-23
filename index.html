@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Real Photo Album</title>
+</head>
+<body>
+    <div id="loader">Binding Album...</div>
+    <div id="canvas-container"></div>
+
+    <div id="prev-btn" class="nav-arrow">❮</div>
+    <div id="next-btn" class="nav-arrow">❯</div>
+
+    <div id="status">Front Cover</div>
+    <div id="instruction">Drag to Rotate View • Scroll to Zoom</div>
+
+    <button id="mode-toggle" class="control-btn">Mode: Hard</button>
+    <button id="thumb-toggle" class="control-btn">Thumbnails</button>
+
+    <div id="thumb-container">
+        <div style="padding: 10px 40px; color: #888; font-size: 12px; text-transform: uppercase;">
+            Page Navigation
+        </div>
+        <div id="thumb-list"></div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
